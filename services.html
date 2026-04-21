@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PhysioCare Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* glowing animation */
+        .glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6),
+                0 0 40px rgba(255, 215, 0, 0.4);
+        }
+
+        /* gradient animation */
+        body {
+            background: linear-gradient(-45deg, #000000, #0f172a, #000000, #1f2937);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="text-white">
+
+    <!-- HERO -->
+    <section class="text-center py-20 px-6">
+
+        <h1 class="text-5xl font-bold text-yellow-400 mb-6">
+            Elite Physiotherapy Services
+        </h1>
+
+        <p class="text-gray-300 max-w-2xl mx-auto text-lg">
+            Experience world-class treatment with advanced techniques, trusted by thousands of patients.
+        </p>
+
+        <div class="flex justify-center gap-12 mt-10 text-center">
+
+            <div>
+                <h2 class="text-4xl text-yellow-400 font-bold">5000+</h2>
+                <p>Recovered Patients</p>
+            </div>
+
+            <div>
+                <h2 class="text-4xl text-yellow-400 font-bold">100+</h2>
+                <p>Advanced Services</p>
+            </div>
+
+            <div>
+                <h2 class="text-4xl text-yellow-400 font-bold">10+</h2>
+                <p>Years Expertise</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURED HOME VISIT -->
+    <section class="px-6 mb-16">
+
+        <div
+            class="max-w-5xl mx-auto p-10 rounded-3xl bg-white/10 backdrop-blur-xl border border-yellow-500 glow text-center hover:scale-105 transition">
+
+            <h2 class="text-3xl font-bold text-yellow-400 mb-3">
+                🏠 Premium Home Visit Therapy
+            </h2>
+
+            <p class="text-gray-300 mb-4">
+                Professional physiotherapy at your home with expert care, comfort, and advanced equipment.
+            </p>
+
+            <p class="text-xl font-bold text-yellow-300">
+                ₹500 – ₹1500
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="px-6 pb-20">
+
+        <div id="servicesGrid" class="grid md:grid-cols-3 gap-8"></div>
+
+    </section>
+
+    <script>
+
+        const services = [
+            "Back Pain Recovery", "Slip Disc Therapy", "Sciatica Relief", "Neck Pain Fix",
+            "Knee Rehab", "Shoulder Mobility", "Sports Injury Rehab", "Post Surgery Recovery",
+            "Neuro Rehab", "Stroke Therapy", "Paralysis Treatment", "Spine Alignment",
+            "Posture Fix", "Fitness Rehab", "Pain Management", "Dry Needling",
+            "Electro Therapy", "Ultrasound Therapy", "TENS Therapy", "Cupping Therapy",
+            "Deep Tissue Therapy", "Trigger Therapy", "Yoga Therapy", "Cardio Rehab",
+            "Chest Therapy", "Asthma Therapy", "COPD Rehab", "Office Pain Relief",
+            "Hand Therapy", "Foot Therapy", "Hip Mobility", "Core Strength",
+            "Balance Training", "Gait Training", "Functional Rehab", "Chronic Pain Care",
+            "Muscle Recovery", "Joint Care", "Spine Health", "Athlete Rehab"
+        ];
+
+        let html = "";
+
+        for (let i = 0; i < 100; i++) {
+
+            let name = services[i % services.length];
+            let price = 300 + (i * 15);
+
+            html += `
+<div class="bg-white/10 backdrop-blur-lg border border-yellow-500 rounded-2xl p-6 glow hover:scale-105 transition duration-300">
+
+<h3 class="text-xl font-bold text-yellow-400 mb-2">${name}</h3>
+
+<p class="text-gray-300 text-sm mb-3">
+Advanced therapy designed for fast recovery and long-term relief.
+</p>
+
+<p class="text-lg font-bold text-yellow-300">₹${price}</p>
+
+</div>
+`;
+
+        }
+
+        document.getElementById("servicesGrid").innerHTML = html;
+
+    </script>
+
+</body>
+
+</html>

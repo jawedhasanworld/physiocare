@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white p-6">
+
+    <h1 class="text-3xl font-bold text-center mb-6 text-yellow-400">
+        PhysioCare Admin Panel
+    </h1>
+
+    <div class="overflow-x-auto">
+        <table class="w-full bg-white text-black rounded-lg overflow-hidden">
+
+            <thead class="bg-yellow-400">
+                <tr>
+                    <th class="p-3">Name</th>
+                    <th class="p-3">Phone</th>
+                    <th class="p-3">Date</th>
+                    <th class="p-3">Time</th>
+                    <th class="p-3">Problem</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableData"></tbody>
+
+        </table>
+    </div>
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+        import { getFirestore, collection, getDocs }
+            from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCw22NGhlJ8BJUOrcM6SG-UDcmKqWLFWmw",
+            authDomain: "physiocare-c6af4.firebaseapp.com",
+            projectId: "physiocare-c6af4",
+            storageBucket: "physiocare-c6af4.firebasestorage.app",
+            messagingSenderId: "209001696605",
+            appId: "1:209001696605:web:9f60fa32a2a10f76c4acb4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        async function loadData() {
+
+            const querySnapshot = await getDocs(collection(db, "appointments"));
+
+            let html = "";
+
+            querySnapshot.forEach((doc) => {
+
+                let data = doc.data();
+
+                html += `
+<tr class="border-b hover:bg-gray-100">
+<td class="p-2">${data.name}</td>
+<td class="p-2">${data.phone}</td>
+<td class="p-2">${data.date}</td>
+<td class="p-2">${data.time}</td>
+<td class="p-2">${data.problem || ""}</td>
+</tr>
+`;
+
+            });
+
+            document.getElementById("tableData").innerHTML = html;
+        }
+
+        loadData();
+
+    </script>
+
+</body>
+
+</html>
